@@ -1,0 +1,20 @@
+﻿《原基》Primordia 简体中文补丁 v1.0.0
+适用 Windows 上的 Steam 正式版 Build 27697428
+
+请先安装正版游戏，完整解压补丁到一个可写的独立文件夹，预留至少 2 GB 空间。
+不要覆盖 Steam 游戏目录，也不要直接从压缩包里运行。
+
+1. 在 Steam 库中右击 Primordia，选择「管理」→「浏览本地文件」。
+2. 在资源管理器的地址栏复制游戏文件夹路径。
+3. 双击补丁里的 Start.cmd，粘贴路径并回车。也可以把游戏目录或 Primordia.exe 拖到 Start.cmd 上。
+4. 等待首次校验和复制完成。标题画面保留 ENGLISH，直接点 START GAME 开始。
+5. 以后仍用 Start.cmd 进入中文版。Steam 原版不受影响。
+
+Ctrl+S 保存，Ctrl+L 读取，Esc 或 O 打开设置。问讯亭用英文输入，键入 HELP 查看提示。
+本补丁使用独立的 game、saves 和 shared 目录，不接入 Steam 成就或云存档。
+重装、移动或删除补丁前，请先备份 saves 和 shared。不要分发生成的 game 目录。
+如校验失败，请对照游戏版本、检查 Steam 文件完整性并重新解压补丁，勿强行套用其他版本。
+
+补丁仅含译文、中文字库、书页差分、配置及启动文件。游戏及其素材的权利归原权利人所有。
+Small Screen Han 字库由缝合像素字体修改而来，字体许可和署名见 fonts-licenses。
+项目与反馈 https://github.com/zhangchuancheng/primordia-zh-cn

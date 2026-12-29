@@ -1,0 +1,20 @@
+{
+  "original": {
+    "Primordia.exe": "c72898cc26fba02ff39a5ae77237ee71f4e65f88458d9d642787f6c9042eaa0c",
+    "Primordia.ags": "fa3eef90277fa9c918ea6f53e8edc47810361d16544eb1d3f80cef1b2d2346be",
+    "ENGV.tmp": "bd7d33f6d6ff02a1876fd00a2b37531fd91aa37da2d6fb3ad45392b4a464f0d3",
+    "SDL2.dll": "f89c0b06883ae03bf82c1ecd3524d3baf07660933fda59039b9d43e9d2593981",
+    "speech.vox": "6de9ecdcf0bcc484fefd870d900f5525fcd5cb4c4cb7be4b4528ef19fe5410bf",
+    "audio.vox": "149ef2aca3c33b12e6fe85264647c0187fba2d0442de09e01e75f73c06f73d8c",
+    "Fallen.pdf": "8d7aca49202c3fcb7658130f816898f9eceff18c2faf8b59274458f9a7f6eb25"
+  },
+  "patch": {
+    "acsetup.cfg": "a9fca4d8e4a2ea9a86db001f69cb437c046767013583dee0d84a5c67d021f562",
+    "agsfnt0.ttf": "078db492db0ef48adf7e98992d3ac2555262793b40aa7438c04dbeb03a3429a6",
+    "agsfnt1.ttf": "7a1c7fa457418e05482e8ab257934d8b55b1335294b1423cc9891d9f49ec710f",
+    "agsfnt9.ttf": "951a6c63929843c5c27aa3d3ec01ef89747bb4e20191da13241d6acf9c0c38df",
+    "book.delta": "ebe31213d62eada233e7183fcea5ea90088494b30d7c5876f8c1e41ce444f892",
+    "SChinese.tra": "31156b4bbd42f9e6ead9710fc647ba15c478b52f461d6b9227616ccd4c859157"
+  },
+  "sprites": "142edcad57665ab80d380cbae773758513f2168bf7a3383ce9a00c488b6d8512"
+}

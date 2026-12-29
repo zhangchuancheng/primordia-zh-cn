@@ -1,0 +1,12 @@
+/game/
+/saves/
+/shared/
+/.prepare-*/
+*.zip
+*.log
+*.ags
+*.spr
+*.vox
+*.exe
+*.dll
+agssave.*
