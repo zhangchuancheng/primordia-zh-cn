@@ -68,7 +68,7 @@ function New-ChineseGame([string]$Source) {
     [IO.File]::Copy((Join-Path $patch 'SChinese.tra'), (Join-Path $temp 'SChinese.tra'))
     [IO.File]::Copy((Join-Path $patch 'acsetup.cfg'), (Join-Path $temp 'acsetup.cfg'))
     Write-BookOverlay $temp
-    [IO.File]::WriteAllText((Join-Path $temp '.primordia-zh-cn'), 'v1.0.0')
+    [IO.File]::WriteAllText((Join-Path $temp '.primordia-zh-cn'), 'v1.0.1')
     if ([IO.Path]::GetDirectoryName($temp) -ne $PSScriptRoot -or
         [IO.Path]::GetDirectoryName($play) -ne $PSScriptRoot -or
         (Get-Item -LiteralPath $temp -Force).Attributes.HasFlag([IO.FileAttributes]::ReparsePoint)) {
@@ -80,13 +80,25 @@ function New-ChineseGame([string]$Source) {
 try {
     if (-not (Test-Path -LiteralPath $play)) { New-ChineseGame $GameDir }
     $marker = Join-Path $play '.primordia-zh-cn'
-    if (-not [IO.File]::Exists($marker) -or [IO.File]::ReadAllText($marker) -ne 'v1.0.0') {
+    if (-not [IO.File]::Exists($marker) -or [IO.File]::ReadAllText($marker).Trim() -notin @('v1.0.0','v1.0.1')) {
         throw '此处已存在其他 game 目录。请将补丁解压到新的空文件夹中。'
     }
-    foreach ($name in 'Primordia.exe','SDL2.dll') {
-        Confirm-GameFile (Join-Path $play $name) $checks.original.$name
+    Write-Host '正在检查中文副本的程序、资源、语音、书页和字库……'
+    try {
+        foreach ($name in $files) {
+            Confirm-GameFile (Join-Path $play $name) $checks.original.$name
+        }
+        Confirm-GameFile (Join-Path $play 'SChinese.tra') $checks.patch.'SChinese.tra'
+        Confirm-GameFile (Join-Path $play 'acsprset.spr') $checks.sprites
+        foreach ($slot in $fonts.Keys) {
+            $font = 'agsfnt' + $fonts[$slot] + '.ttf'
+            Confirm-GameFile (Join-Path $play "agsfnt$slot.ttf") $checks.patch.$font
+        }
+        # User settings can change independently of the distributed configuration.
+        if (-not [IO.File]::Exists((Join-Path $play 'acsetup.cfg'))) { throw '缺少 acsetup.cfg。' }
+    } catch {
+        throw ("中文副本不完整。请备份 saves 和 shared，把补丁目录里的 game 改为未使用的名字，再双击 Start.cmd 生成副本。{0}" -f $_.Exception.Message)
     }
-    Confirm-GameFile (Join-Path $play 'SChinese.tra') $checks.patch.'SChinese.tra'
     [void][IO.Directory]::CreateDirectory($saves)
     [void][IO.Directory]::CreateDirectory($shared)
     if ($PrepareOnly) { Write-Host '中文副本已准备好。'; exit 0 }

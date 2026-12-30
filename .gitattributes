@@ -7,3 +7,4 @@
 *.ttf binary
 *.tra binary
 *.delta binary
+使用说明.txt -text whitespace=cr-at-eol
